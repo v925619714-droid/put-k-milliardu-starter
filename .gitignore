@@ -1,30 +1,58 @@
-# --- Секреты: НИКОГДА не коммитим ---
+# Секреты и локальные настройки - никогда не коммитить
 .env
-.env.*
-*.env
-secrets.*
-секреты.*
-.claude/settings.local.json
+.env.local
+.env.*.local
 *.pem
 *.key
 
-# --- Зависимости и сборка ---
+# ВНИМАНИЕ: .business/ в ЭТОМ шаблоне - плейсхолдеры, они должны быть в git.
+# После онбординга (шаг 10a в AUTOPILOT.md) Клод добавит .business/ в .gitignore,
+# чтобы твои приватные данные не попадали в публичный репо.
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+
+# Зависимости
 node_modules/
+.pnpm-store/
+.yarn/
+
+# Сборки
+.next/
 dist/
 build/
-.next/
 out/
-*.log
 
-# --- Системное ---
+# Системные
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/settings.json
-.idea/
 
-# --- Личный контекст проекта ---
-# Шаблоны .business/ поставляются со стартером (плейсхолдеры без секретов).
-# Когда впишешь СВОИ реальные данные — держи репозиторий приватным
-# или раскомментируй строку ниже, чтобы не коммитить личный контекст:
-# .business/
+# Редакторы
+.idea/
+*.swp
+*.swo
+
+# Логи
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Тесты и кэши
+.cache/
+coverage/
+.nyc_output/
+.vitest-cache/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Внутренние рабочие файлы автора шаблона (не публикуются)
+TEST-PROTOCOL.md
+PUBLICATION-CHECKLIST.md
+retrospectives/*deep-review*
+retrospectives/*dry-run*
+retrospectives/*known-limitations*
+retrospectives/*pre-release*
+retrospectives/*ready-for-release*
