@@ -26,7 +26,7 @@
 
 - Несогласие с выбором методологии или структурой папок
 - Отсутствие фичи (это feature request)
-- Проблемы при установке окружения (VS Code, Claude Code, Node.js) — это в `TROUBLESHOOTING.md`
+- Проблемы при установке окружения (Claude Code — десктоп-приложение или VS Code, Node.js) — это в `TROUBLESHOOTING.md`
 - Уязвимости в Claude Code как продукте Anthropic — сообщай им напрямую
 - Уязвимости в установленных через шаблон скилах (Bulletproof, Playwright, Skill Creator) — сообщай авторам соответствующих пакетов
 

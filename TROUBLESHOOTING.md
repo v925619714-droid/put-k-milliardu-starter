@@ -45,17 +45,19 @@ $env:CLAUDE_CODE_GIT_BASH_PATH="C:\Program Files\Git\bin\bash.exe"
 2. Для SMS-верификации - сервис онлайн-номеров (например, оформление e-SIM в другой стране).
 3. План Б: **GLM 5.1** через Anthropic-совместимый endpoint (z.ai). Работает без Anthropic.
 
-### В VS Code не вижу иконку Claude
+### Не вижу Claude Code / вкладку Code
 
-1. Проверь что расширение **Claude Code** от Anthropic установлено (не GitHub Copilot).
-2. Reload Window: `Cmd/Ctrl + Shift + P` → `Developer: Reload Window`.
-3. Проверь что расширение активировано (Extensions → Claude Code → Enable).
+**Десктоп-приложение Claude (основной путь):** вверху окна должна быть вкладка **Code** (рядом с Chat). Нет — обнови приложение до последней версии. На Windows для работы вкладки Code нужен установленный **Git for Windows**.
+
+**Если используешь VS Code:** проверь что расширение **Claude Code** от Anthropic установлено (не GitHub Copilot) и активировано (Extensions → Claude Code → Enable), затем Reload Window: `Cmd/Ctrl + Shift + P` → `Developer: Reload Window`.
 
 ## Папки и файлы
 
-### Не вижу `.business/` в сайдбаре VS Code
+### Не вижу папку `.business/`
 
-VS Code по умолчанию скрывает папки с точкой. В `.vscode/settings.json` этого шаблона уже прописано:
+**В десктоп-приложении Claude** настраивать ничего не нужно — папка `.business/` создаётся в проекте, Claude видит её сам.
+
+**В VS Code** папки с точкой по умолчанию скрыты; в `.vscode/settings.json` шаблона уже прописано:
 
 ```json
 {"files.exclude": {"**/.business": false}}
@@ -98,11 +100,11 @@ Bypass = Клод не спрашивает разрешения на кажду
 2. Прошёл онбординг и понял, какие команды Клод выполняет.
 3. Проверил что `.claude/settings.json` содержит 4 запрета безопасности (см. шаг 5 онбординга).
 
-После этого - в настройках VS Code: `Claude Code: Permission Mode` → `Bypass Permissions`.
+После этого переключи режим разрешений: в **десктоп-приложении** — кнопка `Accept edits ▾` над полем ввода → нужный режим; в **VS Code** — настройка `Claude Code: Permission Mode`.
 
 ### Альтернативные окружения
 
-Шаблон рассчитан на **VS Code + Claude Code**. Для Codex (`AGENTS.md` вместо `CLAUDE.md`), Claude Desktop/Cowork, Claude в терминале без IDE - работает частично, но не всё. Для этих сред - на свой страх и риск.
+Шаблон рассчитан на **Claude Code** — основной путь это **десктоп-приложение Claude (вкладка Code)**; **VS Code + расширение Claude Code** тоже полностью поддерживается. Для Codex (`AGENTS.md` вместо `CLAUDE.md`), Cowork и Claude в терминале без IDE - работает частично, но не всё. Для этих сред - на свой страх и риск.
 
 ### Голосовой ввод не работает
 
